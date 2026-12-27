@@ -1,0 +1,340 @@
+:root {
+    /* Color Palette - Cosmic/Calm */
+    --bg-color: #0b0e14;
+    --surface-color: rgba(255, 255, 255, 0.05);
+    --primary-color: #4facfe; /* Deep Sky Blue */
+    --secondary-color: #00f2fe; /* Teal */
+    --accent-color: #ffd700; /* Gold for combustion point */
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+    --danger-color: #ff4d4d;
+    
+    /* Typography */
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-timer: 'JetBrains Mono', 'Courier New', monospace;
+    
+    /* Spacing */
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+    --spacing-xl: 64px;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Background Animation */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #1a2a6c, #b21f1f, #fdbb2d);
+    background-size: 400% 400%;
+    z-index: -1;
+    opacity: 0.15;
+    animation: gradientMove 15s ease infinite;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px;
+    padding: var(--spacing-lg);
+    text-align: center;
+    background: var(--surface-color);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    margin: var(--spacing-md);
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.timer-section {
+    position: relative;
+    margin: var(--spacing-xl) 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.progress-ring-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+}
+
+.progress-ring {
+    /* No rotation on the container to keep text upright */
+}
+
+.progress-ring__circle, .progress-ring__background {
+    transform: rotate(-90deg);
+    transform-origin: center;
+}
+
+.progress-ring__circle {
+    stroke-dasharray: 880;
+    stroke-dashoffset: 880;
+    transition: stroke-dashoffset 0.1s linear, stroke 0.3s ease;
+    stroke-linecap: round;
+}
+
+.progress-ring__background {
+    stroke: rgba(255, 255, 255, 0.1);
+}
+
+.marker {
+    fill: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 800;
+    font-family: var(--font-main);
+}
+
+.timer-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-timer);
+    font-size: 7rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-shadow: 0 0 30px rgba(79, 172, 254, 0.4);
+    letter-spacing: -2px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+}
+
+.timer-display .decimal {
+    font-size: 3.5rem;
+    opacity: 0.6;
+    margin-left: 2px;
+}
+
+.status-text {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    min-height: 1.5em;
+    margin-top: var(--spacing-md);
+    transition: var(--transition-smooth);
+}
+
+.controls {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-top: var(--spacing-lg);
+}
+
+button {
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    outline: none;
+}
+
+.btn-icon {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 8px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+.btn-icon:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.header-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: -20px;
+}
+
+button:focus-visible {
+    box-shadow: 0 0 0 4px rgba(79, 172, 254, 0.5);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #000;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(79, 172, 254, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-danger {
+    background: transparent;
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+}
+
+.btn-danger:hover {
+    background: var(--danger-color);
+    color: #fff;
+}
+
+/* Modal / Safety Dialog */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: #1a1f2c;
+    padding: var(--spacing-lg);
+    border-radius: 16px;
+    max-width: 450px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+}
+
+.help-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: var(--spacing-sm);
+}
+
+.help-modal h2 {
+    font-size: 1.3rem;
+    color: var(--secondary-color);
+}
+
+.step-item {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.step-num {
+    background: var(--primary-color);
+    color: #000;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-item h3 {
+    font-size: 1rem;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.step-item p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.power-hint {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .progress-ring-container {
+        width: 260px;
+        height: 260px;
+    }
+    .timer-display {
+        font-size: 4rem;
+    }
+    .app-container {
+        padding: var(--spacing-md);
+    }
+}
+
+/* Accessibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

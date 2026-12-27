@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>68秒の奇跡 - Manifestation Timer</title>
+    <meta name="description" content="68秒間の純粋な思考の集中で、願望実現の波動を活性化。17秒ごとのステップで燃焼点を目指します。">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=JetBrains+Mono:wght@300&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Versioning info -->
+    <meta name="app-version" content="1.0.0">
+</head>
+<body>
+    <main class="app-container" id="app">
+        <header>
+            <div class="header-top">
+                <button id="helpBtn" class="btn-icon" aria-label="使い方の説明">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/>
+                    </svg>
+                </button>
+            </div>
+            <h1>68-Second Timer</h1>
+            <p class="status-text" id="statusText">準備：リラックスして、いい気分になりましょう</p>
+        </header>
+
+        <section class="timer-section">
+            <div class="progress-ring-container">
+                <svg class="progress-ring" width="400" height="400" aria-hidden="true">
+                    <!-- Background Circle -->
+                    <circle class="progress-ring__background" stroke-width="8" fill="transparent" r="140" cx="200" cy="200"/>
+                    <!-- Progress Circle -->
+                    <circle id="progressCircle" class="progress-ring__circle" stroke="url(#gradient)" stroke-width="12" fill="transparent" r="140" cx="200" cy="200"/>
+                    
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#4facfe" />
+                            <stop offset="100%" stop-color="#00f2fe" />
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Marker Points (On the ring) -->
+                    <circle class="marker-point" cx="200" cy="60" r="3"/>
+                    <circle class="marker-point" cx="340" cy="200" r="3"/>
+                    <circle class="marker-point" cx="200" cy="340" r="3"/>
+                    <circle class="marker-point" cx="60" cy="200" r="3"/>
+
+                    <!-- Labels (Outside the ring) -->
+                    <text x="200" y="35" class="marker" text-anchor="middle">68</text>
+                    <text x="385" y="206" class="marker" text-anchor="end">17</text>
+                    <text x="200" y="385" class="marker" text-anchor="middle">34</text>
+                    <text x="15" y="206" class="marker" text-anchor="start">51</text>
+                </svg>
+                <div class="timer-display" id="timerDisplay">68<span class="decimal">.0</span></div>
+                <div class="sr-only" aria-live="polite" id="timerLabel">残り 68秒</div>
+            </div>
+        </section>
+
+        <footer class="controls">
+            <button id="startBtn" class="btn-primary" aria-label="スタート">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+                <span>START</span>
+            </button>
+            <button id="resetBtn" class="btn-secondary" aria-label="リセット">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+                </svg>
+                <span>RESET</span>
+            </button>
+        </footer>
+    </main>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal help-modal">
+            <header class="modal-header">
+                <h2>68秒のワーク：5つのステップ</h2>
+                <button id="closeHelpBtn" class="btn-icon">×</button>
+            </header>
+            <div class="modal-body">
+                <section class="step-item">
+                    <span class="step-num">1</span>
+                    <div>
+                        <h3>波動を整える</h3>
+                        <p>リラックスして、いい気分（安心、感謝）になりましょう。</p>
+                    </div>
+                </section>
+                <section class="step-item">
+                    <span class="step-num">2</span>
+                    <div>
+                        <h3>願望を明確にする</h3>
+                        <p>何を現実化したいか、具体的に決めます。</p>
+                    </div>
+                </section>
+                <section class="step-item">
+                    <span class="step-num">3</span>
+                    <div>
+                        <h3>【メイン】感情を味わう</h3>
+                        <p>願望がすでに叶った状態を想像し、その時の「嬉しい」「幸せ」という感情に100%没入します。</p>
+                        <div class="power-hint">17秒ごとにパワーが2倍、3倍へと増大します。</div>
+                    </div>
+                </section>
+                <section class="step-item">
+                    <span class="step-num">4</span>
+                    <div>
+                        <h3>受け取りモードを維持</h3>
+                        <p>終了後も「いつか最高な形でやってくる」と信じて、いい気分で過ごします。</p>
+                    </div>
+                </section>
+                <section class="step-item">
+                    <span class="step-num">5</span>
+                    <div>
+                        <h3>直感に従って行動</h3>
+                        <p>ふとした瞬間の「ひらめき」はガイドです。それに従って軽やかに行動しましょう。</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Version update notice (hidden by default) -->
+    <div id="updateNotice" class="modal-overlay">
+        <div class="modal">
+            <h2>新しいバージョンがあります</h2>
+            <p>最新の機能を利用するために、ページを更新してください。</p>
+            <button onclick="location.reload()" class="btn-primary" style="margin-top: 16px; width: 100%;">更新する</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
